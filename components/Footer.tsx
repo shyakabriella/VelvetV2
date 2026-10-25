@@ -9,11 +9,32 @@ function TikTokIcon() {
   );
 }
 
+const locations = [
+  {
+    name: "Remera",
+    email: "velvetsuites20@gmail.com",
+    phone: "+250 780 925 118",
+    phoneHref: "tel:+250780925118",
+    address: "10 KG 111 Street, Remera, Kigali",
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=10+KG+111+Street+Remera+Kigali",
+  },
+  {
+    name: "Kimironko",
+    email: "kimironko@velvetsuites.rw",
+    phone: "+250 795 336 674",
+    phoneHref: "tel:+250795336674",
+    address: "10 KG 143 Street, Kimironko, Kigali",
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=10+KG+143+Street+Kimironko+Kigali",
+  },
+];
+
 export default function Footer() {
   return (
     <footer className="mt-10 bg-[#111111] text-white">
       <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-14 sm:px-6 lg:px-8 lg:pt-16">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-20">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           <div>
             <h2 className="text-[28px] font-normal tracking-[0.18em] text-white sm:text-[30px]">
               VELVET SUITES
@@ -60,45 +81,48 @@ export default function Footer() {
             </div>
           </div>
 
-          <div>
-            <h3 className="font-serif text-[30px] font-normal text-white">
-              Reach Out
-            </h3>
+          {/* one column per location */}
+          {locations.map((place) => (
+            <div key={place.name}>
+              <h3 className="font-serif text-[30px] font-normal text-white">
+                {place.name}
+              </h3>
 
-            <div className="mt-7 space-y-3 text-[16px] text-gray-300">
-              <p>
-                Email:{" "}
-                <a
-                  href="mailto:info@velvetsuites.rw"
-                  className="transition hover:text-white hover:underline"
-                >
-                  info@velvetsuites.rw
-                </a>
-              </p>
+              <div className="mt-7 space-y-3 text-[16px] text-gray-300">
+                <p>
+                  Email:{" "}
+                  <a
+                    href={`mailto:${place.email}`}
+                    className="break-all transition hover:text-white hover:underline"
+                  >
+                    {place.email}
+                  </a>
+                </p>
 
-              <p>
-                Tel:{" "}
-                <a
-                  href="tel:+250780925118"
-                  className="transition hover:text-white hover:underline"
-                >
-                  +250 780 925 118
-                </a>
-              </p>
+                <p>
+                  Tel:{" "}
+                  <a
+                    href={place.phoneHref}
+                    className="transition hover:text-white hover:underline"
+                  >
+                    {place.phone}
+                  </a>
+                </p>
 
-              <p>10 KG 111 Street, Remera, Kigali</p>
+                <p>{place.address}</p>
+              </div>
+
+              <a
+                href={place.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center bg-[#a80000] px-6 py-3 text-[13px] font-semibold tracking-[0.08em] text-white transition hover:bg-[#c00000]"
+              >
+                VIEW ON MAP
+                <span className="ml-3">›</span>
+              </a>
             </div>
-
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=10+KG+111+Street+Remera+Kigali"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center bg-[#a80000] px-7 py-4 text-[14px] font-semibold tracking-[0.08em] text-white transition hover:bg-[#c00000]"
-            >
-              VIEW ON MAP
-              <span className="ml-3">›</span>
-            </a>
-          </div>
+          ))}
 
           <div>
             <h3 className="font-serif text-[30px] font-normal text-white">

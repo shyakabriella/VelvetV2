@@ -8,6 +8,7 @@ import Reveal from "@/components/Reveal";
 const hotels: Hotel[] = [
   {
     name: "Velvet Suites Remera",
+    detailsUrl: "https://www.remera.velvetsuites.rw/",
     location: "10 KG 111 Street, Remera, Kigali",
     description:
       "Experience elegant accommodation, comfort and warm hospitality at Velvet Suites Remera. A welcoming place to stay whether you are visiting Kigali for business, leisure or relaxation.",
@@ -16,10 +17,19 @@ const hotels: Hotel[] = [
   },
   {
     name: "Velvet Suites Kimironko",
+    detailsUrl: "https://www.kimironko.velvetsuites.rw/",
     location: "Kimironko, Kigali",
     description:
       "Enjoy the Velvet Suites experience in Kimironko, with comfortable accommodation and attentive hospitality in one of Kigali's vibrant neighborhoods.",
-    images: ["/velv.jpeg", "/ve1.avif"],
+    images: [
+      "/kimironko/CZ4A8698.jpg",
+      "/kimironko/CZ4A8701.jpg",
+      "/kimironko/CZ4A8702.jpg",
+      "/kimironko/CZ4A8706.jpg",
+      "/kimironko/CZ4A8744.jpg",
+      "/kimironko/CZ4A8745.jpg",
+      "/kimironko/CZ4A8762.jpg",
+    ],
     startIndex: 0,
   },
 ];
