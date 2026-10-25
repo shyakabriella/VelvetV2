@@ -28,7 +28,6 @@ const hotels: Hotel[] = [
       "/kimironko/CZ4A8706.jpg",
       "/kimironko/CZ4A8744.jpg",
       "/kimironko/CZ4A8745.jpg",
-      "/kimironko/CZ4A8762.jpg",
     ],
     startIndex: 0,
   },
