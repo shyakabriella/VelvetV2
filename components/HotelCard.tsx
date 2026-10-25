@@ -1,18 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  PinIcon,
-  ArrowRight,
-} from "./Icons";
+import { ChevronLeft, ChevronRight, PinIcon, ArrowRight } from "./Icons";
 
 export type Hotel = {
   name: string;
   location: string;
   description: string;
   images: string[];
+  detailsUrl?: string;
   startIndex?: number;
 };
 
@@ -44,8 +40,7 @@ export default function HotelCard({ hotel }: { hotel: Hotel }) {
   const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
     if (touchStart.current === null) return;
 
-    const distance =
-      event.changedTouches[0].clientX - touchStart.current;
+    const distance = event.changedTouches[0].clientX - touchStart.current;
 
     if (Math.abs(distance) > 45) {
       go(distance > 0 ? -1 : 1);
@@ -159,7 +154,7 @@ export default function HotelCard({ hotel }: { hotel: Hotel }) {
           </p>
 
           <a
-            href="#"
+            href={hotel.detailsUrl ?? "#"}
             className="group relative mt-6 inline-flex w-fit items-center gap-3 pb-1 text-[15px] font-semibold text-[#4a0000] transition-colors duration-300 hover:text-[#700000]"
           >
             <span>View Details</span>
